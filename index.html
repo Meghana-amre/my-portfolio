@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghana M | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Header / Hero */
+    header {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      margin-top: 2.75rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Core Competencies Grid */
+    .competencies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .comp-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .comp-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .comp-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Project Case Studies */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .impact {
+      font-size: 0.88rem;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 3px solid var(--accent);
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-pill">
+        <span class="dot"></span>
+        Open to Data Analyst Opportunities
+      </div>
+      <h1>Meghana M</h1>
+      <div class="role-title">Data Analyst • Python | SQL | Power BI</div>
+      <p class="summary">
+        Learning everyday, analyzing everything. Passionate about cleaning complex datasets, uncovering business trends through SQL and Python, and building interactive Power BI dashboards that support data-driven decisions.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:meghanamegh1904@gmail.com">meghanamegh1904@gmail.com</a>
+        <a class="btn btn-secondary" href="https://github.com/Meghana-amre" target="_blank" rel="noopener">GitHub (@Meghana-amre)</a>
+      </div>
+    </header>
+
+    <section id="skills">
+      <h2>Technical Toolkit</h2>
+      <div class="competencies">
+        <div class="comp-box">
+          <h3>Python for Data</h3>
+          <p>Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Exploratory Data Analysis (EDA)</p>
+        </div>
+        <div class="comp-box">
+          <h3>SQL & Databases</h3>
+          <p>Joins, CTEs, Window Functions, Aggregations, Subqueries, Data Modeling</p>
+        </div>
+        <div class="comp-box">
+          <h3>BI & Visualization</h3>
+          <p>Power BI, DAX Measures, Power Query, Interactive KPI Dashboards, Storytelling</p>
+        </div>
+        <div class="comp-box">
+          <h3>Workflow & Spreadsheets</h3>
+          <p>Microsoft Excel (Pivot Tables, XLOOKUP), Jupyter Notebooks, Git & GitHub</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Analytics & Technical Projects</h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="sql">SQL</button>
+        <button class="filter-btn" data-filter="powerbi">Power BI</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card" data-tags="python">
+          <div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Data Systems</span>
+            </div>
+            <h3>Intelligent LMS</h3>
+            <p>Built a Python-based Learning Management System structured to organize learner workflows, course progress, and structured records.</p>
+            <div class="impact"><strong>Focus:</strong> Structured data handling, backend logic, and modular Python architecture.</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Meghana-amre/Intelligent-lms-main" target="_blank" rel="noopener">GitHub Repo →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="sql powerbi">
+          <div>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Power BI</span>
+            </div>
+            <h3>Sales & Customer Performance Dashboard</h3>
+            <p>Queried multi-table transactional data using SQL CTEs and window functions, then modeled KPIs in Power BI to track revenue, churn, and regional trends.</p>
+            <div class="impact"><strong>Template Tip:</strong> Replace this card with your own Power BI / SQL dataset project & key finding.</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Meghana-amre" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="python sql">
+          <div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">EDA</span>
+            </div>
+            <h3>Exploratory Data Analysis (EDA) Case Study</h3>
+            <p>Cleaned missing values, engineered features, and visualized correlations in Jupyter Notebook to answer key business questions from raw CSV data.</p>
+            <div class="impact"><strong>Template Tip:</strong> Upload your `.ipynb` notebook to a repo and link it here.</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Meghana-amre" target="_blank" rel="noopener">View Notebook →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Meghana M • Data Analyst</span>
+      <div>
+        <a href="mailto:meghanamegh1904@gmail.com">meghanamegh1904@gmail.com</a> •
+        <a href="https://github.com/Meghana-amre" target="_blank" rel="noopener">github.com/Meghana-amre</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const tags = card.dataset.tags.split(' ');
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
